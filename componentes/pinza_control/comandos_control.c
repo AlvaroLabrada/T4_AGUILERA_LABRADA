@@ -168,6 +168,47 @@ static void cmd_tiempos(const char *args)
     printf("Suma de max/periodo de las tres periodicas: %.2f %%\n", 100.0 * u);
 }
 
+/* Stack size of the console task. The console is created by the project, not
+ * by this component, so its size lives in controlador/main/tareas.h
+ * (PILA_CONSOLA), which this component cannot include. Keep both equal. */
+#define PILA_CONSOLA_BYTES 4096
+
+typedef struct {
+    const char *nombre;     /* task name given to xTaskCreatePinnedToCore() */
+    uint32_t asignada;      /* stack size given at creation, in bytes       */
+} tarea_pila_t;
+
+static const tarea_pila_t tareas_pila[] = {
+    { "vigilante", PILA_VIGILANTE },
+    { "apriete", PILA_APRIETE },
+    { "telemetria", PILA_TELEMETRIA },
+    { "pulsador", PILA_PULSADOR },
+    { "consola", PILA_CONSOLA_BYTES },
+};
+
+static void cmd_pila(const char *args)
+{
+    if (*args != '\0') {
+        printf("Uso: ctrl pila\n");
+        return;
+    }
+    printf("Pila de cada tarea, en bytes (minima libre desde el arranque):\n");
+    for (size_t i = 0; i < sizeof tareas_pila / sizeof tareas_pila[0]; i++) {
+        const tarea_pila_t *t = &tareas_pila[i];
+        TaskHandle_t h = xTaskGetHandle(t->nombre);
+        if (h == NULL) {
+            printf("  %-11s no existe\n", t->nombre);
+            continue;
+        }
+        /* In ESP-IDF the high water mark is counted in bytes, not words. */
+        uint32_t libre = uxTaskGetStackHighWaterMark(h);
+        uint32_t usada = t->asignada - libre;
+        printf("  %-11s asignada %5lu, minima libre %5lu, usada como mucho %5lu (%5.1f %%)\n",
+               t->nombre, (unsigned long)t->asignada, (unsigned long)libre,
+               (unsigned long)usada, 100.0 * usada / t->asignada);
+    }
+}
+
 const consola_comando_t pinza_control_comandos[] = {
     { "cerrar", NULL, "Cierra la pinza y aprieta el objeto", cmd_cerrar },
     { "abrir", NULL, "Abre la pinza", cmd_abrir },
@@ -177,6 +218,7 @@ const consola_comando_t pinza_control_comandos[] = {
     { "telemetria", "on|off", "Escribe el estado cada 100 ms", cmd_telemetria },
     { "medidas", "[borrar]", "Tiempos medidos de RT1 a RT5", cmd_medidas },
     { "tiempos", "[borrar]", "Tiempo de CPU por activacion de cada tarea", cmd_tiempos },
+    { "pila", NULL, "Pila asignada, minima libre y usada de cada tarea", cmd_pila },
 };
 
 const size_t pinza_control_n_comandos =

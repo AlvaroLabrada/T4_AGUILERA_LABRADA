@@ -9,3 +9,4 @@ dependencies.lock
 .vscode/
 .devcontainer/
 .clangd
+simulador/.cache/*
