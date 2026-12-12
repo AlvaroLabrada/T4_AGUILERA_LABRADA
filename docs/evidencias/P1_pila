@@ -1,0 +1,7 @@
+> ctrl pila
+Pila de cada tarea, en bytes (minima libre desde el arranque):
+  vigilante   asignada  3072, minima libre  2428, usada como mucho   644 ( 21.0 %)
+  apriete     asignada  4096, minima libre  2844, usada como mucho  1252 ( 30.6 %)
+  telemetria  asignada  4096, minima libre  2688, usada como mucho  1408 ( 34.4 %)
+  pulsador    asignada  3072, minima libre  2364, usada como mucho   708 ( 23.0 %)
+  consola     asignada  4096, minima libre  2480, usada como mucho  1616 ( 39.5 %)
