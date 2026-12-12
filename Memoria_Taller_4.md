@@ -98,10 +98,6 @@ De pila vamos sobrados: ninguna tarea pasa del 40 %. La que más usa es la
 consola (1616 B de 4096), y entre las del control, la telemetría (1408 B), las
 dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
 
-### Para el proyecto
-
-Pendiente.
-
 ---
 
 ## P2 · RT4 desde el flanco
