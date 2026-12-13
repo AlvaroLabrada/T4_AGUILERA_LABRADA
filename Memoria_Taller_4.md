@@ -155,7 +155,34 @@ dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
 
 ## P3 · Prueba de robustez
 
-Pendiente: ficha (antes de ejecutar), repeticiones y resultado.
+### Ficha de la prueba (escrita antes de ejecutar)
+
+- **Identificador:** P3-ROB-CONGELAR
+- **Requisitos que comprueba:**
+  - **RF4 (funcional):** Si el actuador no responde, la pinza pasa a modo `FALLO`, enciende el LED de alarma y solo sale de `FALLO` con la orden `ctrl reconocer`.
+  - **RT3 (temporal firme):** Desde la primera de las 3 lecturas fallidas seguidas que dan el actuador por averiado, la alarma se enciende antes de **50 ms** (`RT3_MAX_US = 50000` µs en `componentes/pinza_control/requisitos.h`).
+- **Aspecto:** Detección de actuador bloqueado/sin avance por parte del lazo y el vigilante, paso seguro a `FALLO`, tiempo de encendido de alarma (RT3) y recuperación controlada tras desaparecer la avería.
+- **Configuración:** Una sola placa ESP32-S3 (pinza simulada en núcleo 0), compilación normal sin comandos de prueba.
+- **Condiciones:** Pinza inicialmente en funcionamiento normal (`ESPERA` o `CERRANDO`/`APRETANDO`), sin otras averías activas (`pinza sensor normal`), telemetría desactivada (`ctrl telemetria off`) y medidas borradas antes de cada repetición.
+- **Procedimiento:**
+  1. Ejecutar `ctrl medidas borrar` y comprobar estado normal con `ctrl estado` (o `ctrl cerrar` para verla en movimiento).
+  2. Provocar la avería con `pinza congelar on`.
+  3. Comprobar el estado con `ctrl estado` (modo y alarma), verificar visualmente el LED de alarma y leer RT3 con `ctrl medidas`.
+  4. Comprobar qué ocurre si se intenta salir mientras sigue la avería (`ctrl reconocer` y `ctrl estado`).
+  5. Quitar la avería (`pinza congelar off`), enviar `ctrl reconocer` y comprobar con `ctrl estado` que vuelve a `ESPERA` y se apaga el LED.
+  6. Repetir el ciclo completo 3 veces y guardar la salida sin retocar en `docs/evidencias/`.
+- **Qué se mide y cómo:** El modo y el estado de la alarma con `ctrl estado` (y el LED físico en `GPIO5`), y el tiempo RT3 con `ctrl medidas` (el vigilante mide desde `t_primer_fallo` guardado en la 1.ª lectura sin avance hasta que enciende el LED).
+- **Criterio de aceptación:** En las 3 repeticiones: la pinza entra en `FALLO`, se enciende la alarma con **RT3 ≤ 50,0 ms** (`cumple`), no sale de `FALLO` mientras la avería persiste, y al quitar la avería y ejecutar `ctrl reconocer` vuelve a `ESPERA` quieta en su posición y apaga la alarma.
+- **Lo esperado (antes de ejecutar, deducido del diseño):**
+  - Al ejecutar `pinza congelar on`, el contador interno del actuador deja de avanzar.
+  - En cada ciclo de 10 ms, `apriete` lee el actuador por I2C, detecta que el contador no ha cambiado respecto al ciclo anterior y notifica una lectura fallida a `vigilante`. En la 1.ª lectura fallida se guarda el instante inicial; a la 3.ª seguida (20 ms después) se alcanza `CONFIG_PINZA_ERRORES_PARA_FALLO = 3`.
+  - En su siguiente activación periódica (cada 20 ms), `vigilante` (prioridad 9) ve los 3 fallos seguidos, enciende el LED de alarma, anota **RT3** (esperado entre **20 ms y ~42 ms**, siempre **≤ 50 ms**) y envía `ORDEN_FALLO` en cabeza de `cola_ordenes`.
+  - `apriete` pasa a `FALLO` manteniendo la consigna igual a la posición medida (pinza quieta).
+  - Si se envía `ctrl reconocer` con la avería todavía activa, `vigilante` vuelve a ordenar `FALLO` y mantiene la alarma encendida.
+  - Al ejecutar `pinza congelar off`, el contador vuelve a avanzar (se resetean los fallos seguidos); al enviar después `ctrl reconocer`, `apriete` pasa a `ESPERA` (quieta donde estaba) y `vigilante` apaga el LED de alarma.
+- **Repeticiones:** 3 repeticiones completas.
+- **Evidencia:** Pendiente de ejecutar (`docs/evidencias/P3_robustez_congelar.txt`).
+- **Resultado:** Pendiente de ejecutar.
 
 ---
 
