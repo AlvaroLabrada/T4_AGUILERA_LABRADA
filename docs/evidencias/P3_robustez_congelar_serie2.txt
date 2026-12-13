@@ -1,0 +1,29 @@
+> ctrl medidas borrar
+Medidas borradas
+> ctrl cerrar
+> pinza congelar on
+Actuador congelado: deja de avanzar y su contador no cambia
+> ctrl estado
+Modo FALLO. Fuerza 4.96 N (objetivo 5.0, maxima 15)
+Posicion 37.49 mm, consigna 37.49 mm, corriente 165 mA. Alarma ENCENDIDA
+Plazos del mutex vencidos: 0
+> ctrl medidas
+Requisitos temporales:
+  RT1 sobrefuerza -> deja de cerrar      sin medidas
+  RT2 contacto -> fuerza en la banda        1 medidas, ultima     40.1 ms, peor     40.1 ms, limite  300.0 ms: cumple
+  RT3 fallo -> alarma                       1 medidas, ultima     29.1 ms, peor     29.1 ms, limite   50.0 ms: cumple
+  RT4 pulsacion -> orden atendida        sin medidas
+  RT5 retraso de la telemetria           sin medidas
+Ciclos con sobrefuerza: 0. Ciclos con el actuador sin responder: 1087
+> ctrl reconocer
+> ctrl estado
+Modo FALLO. Fuerza 4.71 N (objetivo 5.0, maxima 15)
+Posicion 37.49 mm, consigna 37.49 mm, corriente 165 mA. Alarma ENCENDIDA
+Plazos del mutex vencidos: 0
+> pinza congelar off
+Actuador en marcha
+> ctrl reconocer
+> ctrl estado
+Modo ESPERA. Fuerza 4.32 N (objetivo 5.0, maxima 15)
+Posicion 37.72 mm, consigna 37.49 mm, corriente 154 mA. Alarma apagada
+Plazos del mutex vencidos: 0

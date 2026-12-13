@@ -181,8 +181,26 @@ dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
   - Si se envía `ctrl reconocer` con la avería todavía activa, `vigilante` vuelve a ordenar `FALLO` y mantiene la alarma encendida.
   - Al ejecutar `pinza congelar off`, el contador vuelve a avanzar (se resetean los fallos seguidos); al enviar después `ctrl reconocer`, `apriete` pasa a `ESPERA` (quieta donde estaba) y `vigilante` apaga el LED de alarma.
 - **Repeticiones:** 3 repeticiones completas.
-- **Evidencia:** Pendiente de ejecutar (`docs/evidencias/P3_robustez_congelar.txt`).
-- **Resultado:** Pendiente de ejecutar.
+- **Evidencia:** [P3_robustez_congelar_serie1.txt](docs/evidencias/P3_robustez_congelar_serie1.txt), [P3_robustez_congelar_serie2.txt](docs/evidencias/P3_robustez_congelar_serie2.txt), [P3_robustez_congelar_serie3.txt](docs/evidencias/P3_robustez_congelar_serie3.txt).
+- **Resultado:** **CUMPLE** en las 3 repeticiones (RF4 y RT3 ≤ 50,0 ms). Peor RT3 observado: **39,2 ms** (margen de 10,8 ms frente al límite de 50 ms).
+
+### Resultados por repetición y comparación con lo esperado
+
+| Repetición | Modo tras `pinza congelar on` | Posición / consigna en `FALLO` | Alarma | RT3 (ms) | Cumple (≤ 50 ms) | `ctrl reconocer` con avería activa | Salida tras `pinza congelar off` + `ctrl reconocer` | Evidencia |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | `FALLO` | 37,44 / 37,44 mm | ENCENDIDA | 39,2 | Sí | Sigue en `FALLO`, alarma ENCENDIDA | `ESPERA` (consigna 37,44 mm), alarma apagada | [serie1](docs/evidencias/P3_robustez_congelar_serie1.txt) |
+| 2 | `FALLO` | 37,49 / 37,49 mm | ENCENDIDA | 29,1 | Sí | Sigue en `FALLO`, alarma ENCENDIDA | `ESPERA` (consigna 37,49 mm), alarma apagada | [serie2](docs/evidencias/P3_robustez_congelar_serie2.txt) |
+| 3 | `FALLO` | 37,33 / 37,33 mm | ENCENDIDA | 29,0 | Sí | Sigue en `FALLO`, alarma ENCENDIDA | `ESPERA` (consigna 37,33 mm), alarma apagada | [serie3](docs/evidencias/P3_robustez_congelar_serie3.txt) |
+
+**Lo observado frente a lo esperado (punto por punto):**
+1. **Detección y paso a `FALLO`:** Coincide. En las 3 repeticiones, al congelar el actuador la pinza entra en `FALLO`, enciende la alarma (`Alarma ENCENDIDA` y LED físico en `GPIO5`) y fija la consigna igual a la posición medida (37,44, 37,49 y 37,33 mm).
+2. **Tiempo de reacción (RT3):** Coincide. Los valores medidos (**39,2 ms**, **29,1 ms** y **29,0 ms**) caen dentro del intervalo esperado (**20–42 ms**) y cumplen `RT3 ≤ 50,0 ms`. El salto de ~10 ms entre ~29 ms y ~39 ms se explica por la fase relativa entre `apriete` (10 ms) y `vigilante` (20 ms): la 3.ª lectura fallida ocurre 20 ms después de la 1.ª, y la siguiente comprobación de `vigilante` cae ~9 ms o ~19 ms después.
+3. **Reconocimiento con la avería activa:** Coincide. Al ejecutar `ctrl reconocer` sin descongelar el actuador, la pinza vuelve inmediatamente a `FALLO` y la alarma sigue encendida.
+4. **Recuperación:** Coincide. Tras `pinza congelar off` y `ctrl reconocer`, la pinza pasa a `ESPERA` manteniendo quieta su consigna y apaga la alarma.
+
+**Qué parte del diseño actúa y qué no puede detectar:**
+- **Qué actúa:** En cada ciclo de 10 ms, `apriete` lee el registro I2C del actuador y comprueba que su contador interno haya cambiado respecto al ciclo anterior; si no cambia, informa a `vigilante` mediante variables atómicas (`vigilante_actuador(false)`). Al acumular 3 fallos seguidos (`CONFIG_PINZA_ERRORES_PARA_FALLO = 3`), `vigilante` (prioridad 9, periodo 20 ms) enciende el LED, registra RT3 desde `t_primer_fallo` y envía `ORDEN_FALLO` en cabeza de `cola_ordenes`.
+- **Qué no puede detectar:** Un fallo mecánico en el que las mordazas queden atascadas pero la electrónica del actuador siga respondiendo por I2C e incrementando su contador interno (o una lectura I2C corrupta en la que el byte de contador cambie respecto al anterior). Tampoco tolera un actuador real sano cuyo contador avance más despacio que el periodo de 10 ms del lazo, que provocaría falsas alarmas.
 
 ---
 
