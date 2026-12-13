@@ -14,3 +14,8 @@ CONFIG_FREERTOS_HZ=1000
 CONFIG_FREERTOS_GENERATE_RUN_TIME_STATS=y
 CONFIG_FREERTOS_RUN_TIME_STATS_USING_ESP_TIMER=y
 CONFIG_FREERTOS_RUN_TIME_COUNTER_TYPE_U64=y
+
+# Una sola placa: la pinza simulada corre en esta placa (nucleo 0, segundo
+# controlador I2C y su propia salida PWM). Es la configuracion usada en el
+# Taller 4.
+CONFIG_PINZA_SIMULAR_EN_ESTA_PLACA=y

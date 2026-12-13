@@ -27,7 +27,8 @@ SEyTR 2026-27 · Máster Universitario en Robótica y Automática
 Conexiones en la misma placa: puentes SDA 8↔10 y SCL 9↔11. Filtro RC de la
 línea de fuerza: 10 kΩ entre GPIO12 (`PIN_SIM_FUERZA`) y GPIO7 (`PIN_FUERZA`),
 y 100 nF entre GPIO7 y masa. Pulsador entre GPIO4 y masa; LED con resistencia
-entre GPIO5 y masa.
+entre GPIO5 y masa. Pull-ups externas de 5,1 kΩ de SDA (GPIO8) a 3V3 y de SCL
+(GPIO9) a 3V3: con solo las internas el bus daba errores en las medidas.
 
 ---
 
@@ -35,23 +36,23 @@ entre GPIO5 y masa.
 
 ### Comando de la pila
 
-Se añade ctrl pila en componentes/pinza_control/comandos_control.c. Para
+Se añade `ctrl pila` en `componentes/pinza_control/comandos_control.c`. Para
 cada tarea del control y para la consola obtiene su manejador con
-xTaskGetHandle() y la mínima libre desde el arranque con
-uxTaskGetStackHighWaterMark(), en bytes en ESP-IDF. Escribe la pila asignada,
+`xTaskGetHandle()` y la mínima libre desde el arranque con
+`uxTaskGetStackHighWaterMark()`, en bytes en ESP-IDF. Escribe la pila asignada,
 la mínima libre y la usada como mucho (asignada − mínima libre). La pila de la
-consola se repite en el componente (PILA_CONSOLA_BYTES) porque está en
-controlador/main/tareas.h, que el componente no puede incluir.
+consola se repite en el componente (`PILA_CONSOLA_BYTES`) porque está en
+`controlador/main/tareas.h`, que el componente no puede incluir.
 
 ### Situaciones más desfavorables (escritas antes de medir)
 
 | Tarea | Qué la hace trabajar más | Cómo se provoca |
 | --- | --- | --- |
-| vigilante | Detectar un fallo: encender la alarma y ordenar FALLO | pinza congelar on en el simulador, con la pinza cerrando; después pinza congelar off y ctrl reconocer |
-| apriete | Los cambios de modo y el lazo de fuerza: contacto, apriete, cambios de objetivo y de objeto, sobrefuerza | Cerrar y abrir con el pulsador y con ctrl cerrar/ctrl abrir; ctrl fuerza con valores distintos mientras aprieta; pinza objeto 42 10 apretando sobre pinza objeto 40 10 (sobrefuerza); pinza sensor ruido |
-| telemetria | Las activaciones en las que escribe una línea, sobre todo con la UART ocupada por la consola | ctrl telemetria on todo el rato, y teclear comandos a la vez |
-| pulsador | Confirmar la pulsación y enviar la orden; los rebotes | Muchas pulsaciones, cerrando y abriendo |
-| consola | Los comandos que más escriben y el eco | ctrl medidas, ctrl tiempos, ctrl estado, help con la telemetría activada |
+| `vigilante` | Detectar un fallo: encender la alarma y ordenar FALLO | `pinza congelar on` en el simulador, con la pinza cerrando; después `pinza congelar off` y `ctrl reconocer` |
+| `apriete` | Los cambios de modo y el lazo de fuerza: contacto, apriete, cambios de objetivo y de objeto, sobrefuerza | Cerrar y abrir con el pulsador y con `ctrl cerrar`/`ctrl abrir`; `ctrl fuerza` con valores distintos mientras aprieta; `pinza objeto 42 10` apretando sobre `pinza objeto 40 10` (sobrefuerza); `pinza sensor ruido` |
+| `telemetria` | Las activaciones en las que escribe una línea, sobre todo con la UART ocupada por la consola | `ctrl telemetria on` todo el rato, y teclear comandos a la vez |
+| `pulsador` | Confirmar la pulsación y enviar la orden; los rebotes | Muchas pulsaciones, cerrando y abriendo |
+| `consola` | Los comandos que más escriben y el eco | `ctrl medidas`, `ctrl tiempos`, `ctrl estado`, `help` con la telemetría activada |
 
 Justificación breve: cada tarea tiene más trabajo cuando su rama más larga se
 ejecuta (la telemetría al escribir, el lazo en las transiciones de la máquina
@@ -60,11 +61,11 @@ provocan aquí, porque activan ramas del código que no se ejecutan en
 funcionamiento normal.
 ### Medidas
 
-Procedimiento: ctrl tiempos borrar, casi tres minutos con las situaciones de
-la tabla (15 965 activaciones del lazo × 10 ms ≈ 2,7 min), ctrl tiempos y, sin
-reiniciar la placa, ctrl pila. Evidencias:
-[docs/evidencias/P1_tiempos.txt](docs/evidencias/P1_tiempos.txt) y
-[docs/evidencias/P1_pila.txt](docs/evidencias/P1_pila.txt).
+Procedimiento: `ctrl tiempos borrar`, casi tres minutos con las situaciones de
+la tabla (15 965 activaciones del lazo × 10 ms ≈ 2,7 min), `ctrl tiempos` y, sin
+reiniciar la placa, `ctrl pila`. Evidencias:
+[`docs/evidencias/P1_tiempos.txt`](docs/evidencias/P1_tiempos.txt) y
+[`docs/evidencias/P1_pila.txt`](docs/evidencias/P1_pila.txt).
 
 ### Tabla de tareas medida
 
@@ -73,18 +74,18 @@ compilación sin los comandos de prueba.
 
 | Tarea | Se activa | Plazo | Prioridad | Activaciones | C medio (µs) | C máximo medido (µs) | C máx / T | Pila asignada (B) | Pila usada como mucho (B) | Mínima libre = margen (B) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| vigilante | Periódica, 20 ms | 10 ms | 9 | 7983 | 38,0 | 67 | 0,34 % | 3072 | 644 (21,0 %) | 2428 |
-| apriete | Periódica, 10 ms | 10 ms | 8 | 15 965 | 825,1 | 1248 | 12,48 % | 4096 | 1316 (32,1 %) | 2780 |
-| telemetria | Periódica, 100 ms | 10 ms | 7 | 1597 | 1834,3 | 2093 | 2,09 % | 4096 | 1396 (34,1 %) | 2700 |
-| pulsador | Evento, ≥ 29 ms | 40 ms − R_A | 6 | 43 | 97,6 | 147 | — | 3072 | 720 (23,4 %) | 2352 |
-| consola | Evento | Sin plazo | 2 | — | — | — | — | 4096 | 1616 (39,5 %) | 2480 |
+| `vigilante` | Periódica, 20 ms | 10 ms | 9 | 7983 | 38,0 | 67 | 0,34 % | 3072 | 644 (21,0 %) | 2428 |
+| `apriete` | Periódica, 10 ms | 10 ms | 8 | 15 965 | 825,1 | 1248 | 12,48 % | 4096 | 1316 (32,1 %) | 2780 |
+| `telemetria` | Periódica, 100 ms | 10 ms | 7 | 1597 | 1834,3 | 2093 | 2,09 % | 4096 | 1396 (34,1 %) | 2700 |
+| `pulsador` | Evento, ≥ 29 ms | 40 ms − R_A | 6 | 43 | 97,6 | 147 | — | 3072 | 720 (23,4 %) | 2352 |
+| `consola` | Evento | Sin plazo | 2 | — | — | — | — | 4096 | 1616 (39,5 %) | 2480 |
 
 Suma de C máximo / periodo de las tres periódicas: **14,91 %** (la misma que da
-ctrl tiempos).
+`ctrl tiempos`).
 
 ### Análisis
 
-El lazo de apriete es el que tiene la media y el máximo más distintos
+El lazo de `apriete` es el que tiene la media y el máximo más distintos
 (825 µs frente a 1248 µs). Casi siempre hace poco, pero cuando cambia de estado
 (contacto, cambio de objeto o de fuerza, fallo) tarda bastante más. La
 telemetría estuvo activada todo el rato, por eso su media y su máximo salen
@@ -93,14 +94,14 @@ representaría nada.
 
 El máximo es el peor caso que hemos visto en este tiempo, no el peor caso real:
 puede haber una combinación peor que no hemos provocado. Nos faltó probar a
-desconectar SDA y prueba bloquear (esta necesita la compilación de prueba, así
+desconectar SDA y `prueba bloquear` (esta necesita la compilación de prueba, así
 que no se puede medir junto con lo demás). Además, con una sola placa el control
 comparte el chip con la pinza simulada (buses, memoria e interrupciones en el
 núcleo 0), por lo que los tiempos de CPU salen algo más altos que en dos placas.
 
 De pila vamos sobrados: ninguna tarea pasa del 40 %. La que más usa es la
 consola (1616 B de 4096), y entre las del control, la telemetría (1396 B), las
-dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
+dos por los `printf()`. La pila se leyó al final, sin reiniciar la placa.
 
 ---
 
@@ -133,7 +134,10 @@ dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
 - **Resultado:** **CUMPLE** en las dos condiciones (60 medidas en total, todas ≤ 50,0 ms).
   - **Reposo (30 medidas):** mínimo **30,3 ms**, media **35,1 ms**, peor caso observado **40,1 ms**.
   - **Desfavorable (30 medidas, 3 series):** peores por serie **42,0 ms**, **38,7 ms** y **39,8 ms** (últimas registradas: 37,1 ms, 37,7 ms y 32,1 ms → media 36,0 ms); peor caso observado **42,0 ms**.
-- **Comparación con el análisis:** Pendiente (se completa en P4).
+- **Comparación con el análisis:** Ver P4. La cota de RT4 con las condiciones
+  de U5-S3 da 63,0 ms en reposo y 74,0 ms en desfavorable, por encima de los
+  50 ms, mientras que lo medido es 40,1 y 42,0 ms. El análisis es pesimista
+  porque cuenta el antirrebote como cómputo.
 
 ### Resultados por serie y análisis
 
@@ -209,7 +213,7 @@ dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
 Usamos las condiciones de U5-S3: todo el control en el núcleo 1, analizado como
 un solo procesador, las esperas contadas como cómputo (C + S) y el bloqueo
 contado por tramos (esperas + 1). El tick y los cambios de contexto ya están
-dentro de lo que mide ctrl tiempos, así que no se suman aparte. Datos de una
+dentro de lo que mide `ctrl tiempos`, así que no se suman aparte. Datos de una
 sola placa (P1 y P2). Todos los tiempos en ms.
 
 ### Datos
@@ -218,10 +222,10 @@ Medidos (P1, el C máximo, no el medio):
 
 | Dato | Valor | De dónde sale |
 | --- | --- | --- |
-| C_V | 0,067 | ctrl tiempos, vigilante |
-| C_A | 1,248 | ctrl tiempos, apriete |
-| C_T | 2,093 | ctrl tiempos, telemetria |
-| C_P | 0,147 | ctrl tiempos, pulsador |
+| C_V | 0,067 | `ctrl tiempos`, `vigilante` |
+| C_A | 1,248 | `ctrl tiempos`, `apriete` |
+| C_T | 2,093 | `ctrl tiempos`, `telemetria` |
+| C_P | 0,147 | `ctrl tiempos`, `pulsador` |
 
 Estimados (no medidos, con su margen):
 
@@ -230,20 +234,20 @@ Estimados (no medidos, con su margen):
 | S_A | 2,0 | El bus da 1,08 ms como mínimo (12 bytes × 9 bits a 100 kHz), pero eso no es una cota: el esclavo puede estirar el reloj y en una placa comparte el chip. Ponemos 2,0 ms, casi el doble |
 | S_T en reposo | 0 | Sin nadie más escribiendo, la línea de telemetría cabe en la FIFO de 128 bytes |
 | S_T desfavorable | 11 | Si la consola ha llenado la FIFO, hay que esperar a que baje de 10 bytes: unos 118 bytes × 86,8 µs ≈ 10,3 ms. Redondeamos a 11. Cuadra con el RT5 de 11,8 ms de la serie 2 de P2 |
-| b_V, b_A | 0,05 | Las secciones de las tareas de menos prioridad son copias de pocos bytes (estado = *e en estado.c), la conversión del ADC o el núcleo de FreeRTOS: unos µs. Ponemos 50 µs |
-| b_T, b_P | 2,1 | Aquí entra el printf() de la consola, que U5-S3 acota con su tiempo de cómputo máximo. ctrl tiempos no mide la consola, así que usamos como referencia el C_T de la telemetría (2,09 ms), que también es un printf() de una línea |
+| b_V, b_A | 0,05 | Las secciones de las tareas de menos prioridad son copias de pocos bytes (`estado = *e` en `estado.c`), la conversión del ADC o el núcleo de FreeRTOS: unos µs. Ponemos 50 µs |
+| b_T, b_P | 2,1 | Aquí entra el `printf()` de la consola, que U5-S3 acota con su tiempo de cómputo máximo. `ctrl tiempos` no mide la consola, así que usamos como referencia el C_T de la telemetría (2,09 ms), que también es un `printf()` de una línea |
 
 ### Tiempos de respuesta
 
 | Tarea | Fórmula (U5-S3) | Reposo | Desfavorable | Plazo | ¿Cumple? |
 | --- | --- | --- | --- | --- | --- |
-| vigilante | R_V = C_V + b_V | 0,12 | 0,12 | 10 | Sí |
-| apriete | R_A = C_A + S_A + 3·b_A + C_V | 3,47 | 3,47 | 10 | Sí |
-| telemetria | R_T = C_T + S_T + 2·b_T + C_V + C_A + S_A | 9,61 | 20,61 | 10 | Sí en reposo (justo). No con la consola escribiendo: RT5 no se puede garantizar, como dice U5-S3 |
-| pulsador | R_P = 30 + C_P + 2·b_P + 2·C_V + 4·(C_A + S_A) + (C_T + S_T) | 49,57 | 60,57 | 40 − R_A = 36,53 | No |
+| `vigilante` | R_V = C_V + b_V | 0,12 | 0,12 | 10 | Sí |
+| `apriete` | R_A = C_A + S_A + 3·b_A + C_V | 3,47 | 3,47 | 10 | Sí |
+| `telemetria` | R_T = C_T + S_T + 2·b_T + C_V + C_A + S_A | 9,61 | 20,61 | 10 | Sí en reposo (justo). No con la consola escribiendo: RT5 no se puede garantizar, como dice U5-S3 |
+| `pulsador` | R_P = 30 + C_P + 2·b_P + 2·C_V + 4·(C_A + S_A) + (C_T + S_T) | 49,57 | 60,57 | 40 − R_A = 36,53 | No |
 
 La fórmula de R_P supone que R_P queda entre 30 y 40 ms. Con nuestros números
-pasa de 40, así que en realidad entran más activaciones de apriete y el valor
+pasa de 40, así que en realidad entran más activaciones de `apriete` y el valor
 sería todavía mayor (56,1 en reposo iterando la ecuación). Da igual: ya no
 cumple.
 
@@ -273,11 +277,11 @@ Lo medido no supera nunca lo calculado, así que no parece que falte ningún
 término. Pero la cota tampoco garantiza RT4: el análisis dice que podría
 fallar y en la placa no ha fallado nunca.
 
-**El término que más pesa** es la interferencia de apriete: 5·(C_A + S_A) =
+**El término que más pesa** es la interferencia de `apriete`: 5·(C_A + S_A) =
 16,2 ms en la cota sencilla, y 6·C_A = 7,5 ms en la ajustada. Sale tan grande
 porque el antirrebote de 30 ms se cuenta como cómputo, y en esa ventana caben
 4 o 5 activaciones del lazo. En la realidad, durante esos 30 ms el pulsador
-está dormido en el vTaskDelay(), y que el lazo se ejecute mientras tanto no lo
+está dormido en el `vTaskDelay()`, y que el lazo se ejecute mientras tanto no lo
 retrasa nada. Por eso lo medido (30 de antirrebote + hasta 10 de cola + poco
 más) queda tan por debajo.
 
@@ -286,12 +290,12 @@ que RT4 se cumpla siempre: solo dice que en 60 pulsaciones no ha pasado. Y que
 la cota no garantice RT4 no demuestra que el sistema lo incumpla, solo que este
 análisis es demasiado pesimista para el pulsador. Para ajustarlo habría que no
 contar el antirrebote como cómputo (tratarlo como un retraso fijo), o medir S_A
-de verdad con esp_timer_get_time().
+de verdad con `esp_timer_get_time()`.
 
 ### Utilización
 
 Suma de C máx / T de las periódicas: 0,067/20 + 1,248/10 + 2,093/100 =
-**14,91 %**, igual que la que da ctrl tiempos. Si contamos S_A como cómputo,
+**14,91 %**, igual que la que da `ctrl tiempos`. Si contamos S_A como cómputo,
 como hace el análisis, sube al 34,9 %. El procesador va sobrado: el problema del
 pulsador no es de carga, sino de cómo se cuentan las esperas.
 
