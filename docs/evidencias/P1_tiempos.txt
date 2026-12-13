@@ -1,7 +1,7 @@
 > ctrl tiempos
 Tiempo de CPU por activacion (sin esperas ni expulsiones):
-  vigilante     9030 activaciones, medio    31.3 us, max     59 us, periodo  20 ms, max/periodo  0.29 %
-  apriete      18060 activaciones, medio   594.9 us, max   1052 us, periodo  10 ms, max/periodo 10.52 %
-  pulsador        59 activaciones, medio    91.2 us, max    109 us, por evento
-  telemetria    1806 activaciones, medio  1709.5 us, max   1885 us, periodo 100 ms, max/periodo  1.89 %
-Suma de max/periodo de las tres periodicas: 12.70 %
+  vigilante     7983 activaciones, medio    38.0 us, max     67 us, periodo  20 ms, max/periodo  0.34 %
+  apriete      15965 activaciones, medio   825.1 us, max   1248 us, periodo  10 ms, max/periodo 12.48 %
+  pulsador        43 activaciones, medio    97.6 us, max    147 us, por evento
+  telemetria    1597 activaciones, medio  1834.3 us, max   2093 us, periodo 100 ms, max/periodo  2.09 %
+Suma de max/periodo de las tres periodicas: 14.91 %

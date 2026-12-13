@@ -5,8 +5,9 @@ SEyTR 2026-27 · Máster Universitario en Robótica y Automática
 ## Datos
 
 - **Autores:** Heysser Aguilera · Álvaro Labrada
-- **Configuración:** dos placas ESP32-S3 (hardware en el lazo). Placa 1:
-  controlador/. Placa 2: simulador/.
+- **Configuración:** una sola placa ESP32-S3 (`controlador/` con la opción
+  «Simular la pinza en esta placa» activada: control en núcleo 1, pinza simulada
+  en núcleo 0).
 - **Compilación:** sin la opción «Incluir los comandos de prueba», salvo que
   se indique lo contrario.
 
@@ -19,13 +20,14 @@ SEyTR 2026-27 · Máster Universitario en Robótica y Automática
 | controlador/main/pines.h | PIN_FUERZA (ADC1) | 7 |
 | controlador/main/pines.h | PIN_PULSADOR | 4 |
 | controlador/main/pines.h | PIN_ALARMA | 5 |
-| simulador/main/pines.h | PIN_SDA | 8 |
-| simulador/main/pines.h | PIN_SCL | 9 |
-| simulador/main/pines.h | PIN_FUERZA (PWM) | 6 |
+| controlador/main/pines.h | PIN_SIM_SDA | 10 |
+| controlador/main/pines.h | PIN_SIM_SCL | 11 |
+| controlador/main/pines.h | PIN_SIM_FUERZA (PWM) | 12 |
 
-Conexiones entre placas: GND común, SDA 8↔8, SCL 9↔9. Filtro RC de la línea de
-fuerza: 10 kΩ entre GPIO6 del simulador y GPIO7 del controlador, y 100 nF
-entre GPIO7 del controlador y masa. Los 3V3 de las placas no se unen.
+Conexiones en la misma placa: puentes SDA 8↔10 y SCL 9↔11. Filtro RC de la
+línea de fuerza: 10 kΩ entre GPIO12 (`PIN_SIM_FUERZA`) y GPIO7 (`PIN_FUERZA`),
+y 100 nF entre GPIO7 y masa. Pulsador entre GPIO4 y masa; LED con resistencia
+entre GPIO5 y masa.
 
 ---
 
@@ -56,53 +58,78 @@ ejecuta (la telemetría al escribir, el lazo en las transiciones de la máquina
 de estados, el vigilante al detectar un fallo). Las averías de P3 también se
 provocan aquí, porque activan ramas del código que no se ejecutan en
 funcionamiento normal.
-
 ### Medidas
 
-Procedimiento: ctrl tiempos borrar, unos tres minutos con las situaciones de
-la tabla (18 060 activaciones del lazo × 10 ms ≈ 3 min), ctrl tiempos y, sin
+Procedimiento: ctrl tiempos borrar, casi tres minutos con las situaciones de
+la tabla (15 965 activaciones del lazo × 10 ms ≈ 2,7 min), ctrl tiempos y, sin
 reiniciar la placa, ctrl pila. Evidencias:
 [docs/evidencias/P1_tiempos.txt](docs/evidencias/P1_tiempos.txt) y
 [docs/evidencias/P1_pila.txt](docs/evidencias/P1_pila.txt).
 
 ### Tabla de tareas medida
 
-Configuración: dos placas, compilación sin los comandos de prueba.
+Configuración: una sola placa (con la pinza simulada en el núcleo 0),
+compilación sin los comandos de prueba.
 
 | Tarea | Se activa | Plazo | Prioridad | Activaciones | C medio (µs) | C máximo medido (µs) | C máx / T | Pila asignada (B) | Pila usada como mucho (B) | Mínima libre = margen (B) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| vigilante | Periódica, 20 ms | 10 ms | 9 | 9030 | 31,3 | 59 | 0,29 % | 3072 | 644 (21,0 %) | 2428 |
-| apriete | Periódica, 10 ms | 10 ms | 8 | 18 060 | 594,9 | 1052 | 10,52 % | 4096 | 1252 (30,6 %) | 2844 |
-| telemetria | Periódica, 100 ms | 10 ms | 7 | 1806 | 1709,5 | 1885 | 1,89 % | 4096 | 1408 (34,4 %) | 2688 |
-| pulsador | Evento, ≥ 29 ms | 40 ms − R_A | 6 | 59 | 91,2 | 109 | — | 3072 | 708 (23,0 %) | 2364 |
+| vigilante | Periódica, 20 ms | 10 ms | 9 | 7983 | 38,0 | 67 | 0,34 % | 3072 | 644 (21,0 %) | 2428 |
+| apriete | Periódica, 10 ms | 10 ms | 8 | 15 965 | 825,1 | 1248 | 12,48 % | 4096 | 1316 (32,1 %) | 2780 |
+| telemetria | Periódica, 100 ms | 10 ms | 7 | 1597 | 1834,3 | 2093 | 2,09 % | 4096 | 1396 (34,1 %) | 2700 |
+| pulsador | Evento, ≥ 29 ms | 40 ms − R_A | 6 | 43 | 97,6 | 147 | — | 3072 | 720 (23,4 %) | 2352 |
 | consola | Evento | Sin plazo | 2 | — | — | — | — | 4096 | 1616 (39,5 %) | 2480 |
 
-Suma de C máximo / periodo de las tres periódicas: **12,70 %** (la misma que da
+Suma de C máximo / periodo de las tres periódicas: **14,91 %** (la misma que da
 ctrl tiempos).
 
 ### Análisis
 
 El lazo de apriete es el que tiene la media y el máximo más distintos
-(595 µs frente a 1052 µs). Casi siempre hace poco, pero cuando cambia de estado
+(825 µs frente a 1248 µs). Casi siempre hace poco, pero cuando cambia de estado
 (contacto, cambio de objeto o de fuerza, fallo) tarda bastante más. La
 telemetría estuvo activada todo el rato, por eso su media y su máximo salen
 parecidos. Si hubiera estado apagada parte del tiempo, la media no
 representaría nada.
 
-El máximo es el peor caso que hemos visto en estos tres minutos, no el peor
-caso real: puede haber una combinación peor que no hemos provocado. Nos faltó
-probar a desconectar SDA y prueba bloquear (esta necesita la compilación de
-prueba, así que no se puede medir junto con lo demás).
+El máximo es el peor caso que hemos visto en este tiempo, no el peor caso real:
+puede haber una combinación peor que no hemos provocado. Nos faltó probar a
+desconectar SDA y prueba bloquear (esta necesita la compilación de prueba, así
+que no se puede medir junto con lo demás). Además, con una sola placa el control
+comparte el chip con la pinza simulada (buses, memoria e interrupciones en el
+núcleo 0), por lo que los tiempos de CPU salen algo más altos que en dos placas.
 
 De pila vamos sobrados: ninguna tarea pasa del 40 %. La que más usa es la
-consola (1616 B de 4096), y entre las del control, la telemetría (1408 B), las
+consola (1616 B de 4096), y entre las del control, la telemetría (1396 B), las
 dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
 
 ---
 
 ## P2 · RT4 desde el flanco
 
-Pendiente: ficha (antes de medir), series y resultado.
+### Ficha de la prueba (escrita antes de medir)
+
+- **Identificador:** P2-RT4
+- **Requisito:** RT4 (suave) — La orden del pulsador se atiende antes de 50 ms desde el flanco con el que empieza la pulsación (`RT4_MAX_US = 50000` µs en `componentes/pinza_control/requisitos.h`).
+- **Aspecto:** Tiempo de respuesta de extremo a extremo desde el flanco físico del pulsador hasta que la tarea `apriete` lee y atiende la orden de la cola.
+- **Configuración:** Una sola placa ESP32-S3 (con la pinza simulada en el núcleo 0), compilación normal sin la opción «Incluir los comandos de prueba».
+- **Condiciones:**
+  - **Reposo:** Pinza en `ESPERA` o `APRETANDO`, telemetría desactivada (`ctrl telemetria off`) y sin escribir en la consola durante la serie (salvo `ctrl medidas` después de cada pulsación). Se esperan ~3 s entre pulsaciones para que la pinza termine de abrir o cerrar y cada pulsación encuentre a `pulsador` esperando.
+  - **Desfavorable:** Telemetría activada (`ctrl telemetria on`, cada 100 ms) y consola escribiendo de forma continua (`ctrl estado` repetido mientras se pulsa el botón).
+  - **Justificación de la condición desfavorable (U5-S3):** `pulsador` (prioridad 6) está por debajo de `vigilante` (9), `apriete` (8) y `telemetria` (7), por lo que al activar la telemetría esta le quita la CPU por apropiación. Además, la UART no tiene buffer de transmisión: si `consola` (prioridad 2) retiene el cerrojo de `stdout` en un `printf()` cuando `telemetria` intenta escribir, `consola` hereda la prioridad 7 y puede retrasar también a `pulsador`.
+- **Procedimiento:**
+  1. Fijar la condición (reposo o desfavorable) y ejecutar `ctrl medidas borrar`.
+  2. Realizar 10 pulsaciones espaciadas (~3 s entre ellas, sin pulsar dos veces seguidas).
+  3. En reposo, consultar `ctrl medidas` tras cada pulsación para anotar `ultima`, y al final anotar `peor` y el número de medidas. En condición desfavorable, consultar `ctrl medidas` solo al terminar las 10 pulsaciones (para no alterar la condición durante la serie) y anotar el `peor`.
+  4. Guardar la salida del monitor tal cual en `docs/evidencias/` y repetir hasta completar 3 series por condición.
+- **Qué se mide y cómo:** El tiempo RT4 que mide el controlador con `esp_timer_get_time()` y muestra `ctrl medidas`: la ISR del pulsador guarda el instante del flanco y lo pasa por notificación a `pulsador`, que lo adjunta a la orden en la cola; `apriete` resta al extraerla y atenderla.
+- **Criterio de aceptación:** Todas las medidas de RT4 ≤ **50,0 ms** (`RT4_MAX_US` en `requisitos.h`; `ctrl medidas` indica `cumple`).
+- **Lo esperado (antes de medir):**
+  - **Reposo:** Intervalo de **30 ms a 42 ms** (antirrebote de 29–30 ms por la resolución del tick de 1 ms + espera en cola de 0–10 ms hasta el siguiente ciclo de `apriete` + ~1–2 ms mientras `apriete` lee ADC e I2C antes de mirar la cola).
+  - **Desfavorable:** Valor típico similar al de reposo (~34–36 ms), pero con un peor caso observado mayor (acercándose a 42–50 ms, o incluso por encima si una pulsación coincide con un bloqueo de `consola` heredando prioridad 7 en `stdout`/UART).
+- **Repeticiones:** 3 series de 10 pulsaciones en reposo (30 medidas) y 3 series de 10 pulsaciones en condición desfavorable (30 medidas).
+- **Evidencia:** Pendiente de medir (`docs/evidencias/P2_RT4_reposo_serie1..3.txt` y `docs/evidencias/P2_RT4_desfavorable_serie1..3.txt`).
+- **Resultado:** Pendiente de medir.
+- **Comparación con el análisis:** Pendiente (se completa en P4).
 
 ---
 

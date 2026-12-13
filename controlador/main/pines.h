@@ -39,7 +39,6 @@
  * simulador se une con dos puentes al del control (SIM_SDA con PIN_SDA y
  * SIM_SCL con PIN_SCL), y su salida PWM va al filtro RC y de ahí a
  * PIN_FUERZA. */
-#define PIN_SIM_SDA     GPIO_NUM_NC
-#define PIN_SIM_SCL     GPIO_NUM_NC
-// #define PIN_SIM_FUERZA  GPIO_NUM_NC
-#define PIN_SIM_FUERZA  GPIO_NUM_15
+#define PIN_SIM_SDA     GPIO_NUM_10
+#define PIN_SIM_SCL     GPIO_NUM_11
+#define PIN_SIM_FUERZA  GPIO_NUM_12
