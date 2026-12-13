@@ -206,13 +206,127 @@ dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
 
 ## P4 · Contraste con el análisis
 
-Pendiente.
+Usamos las condiciones de U5-S3: todo el control en el núcleo 1, analizado como
+un solo procesador, las esperas contadas como cómputo (C + S) y el bloqueo
+contado por tramos (esperas + 1). El tick y los cambios de contexto ya están
+dentro de lo que mide ctrl tiempos, así que no se suman aparte. Datos de una
+sola placa (P1 y P2). Todos los tiempos en ms.
+
+### Datos
+
+Medidos (P1, el C máximo, no el medio):
+
+| Dato | Valor | De dónde sale |
+| --- | --- | --- |
+| C_V | 0,067 | ctrl tiempos, vigilante |
+| C_A | 1,248 | ctrl tiempos, apriete |
+| C_T | 2,093 | ctrl tiempos, telemetria |
+| C_P | 0,147 | ctrl tiempos, pulsador |
+
+Estimados (no medidos, con su margen):
+
+| Dato | Valor | Razón y margen |
+| --- | --- | --- |
+| S_A | 2,0 | El bus da 1,08 ms como mínimo (12 bytes × 9 bits a 100 kHz), pero eso no es una cota: el esclavo puede estirar el reloj y en una placa comparte el chip. Ponemos 2,0 ms, casi el doble |
+| S_T en reposo | 0 | Sin nadie más escribiendo, la línea de telemetría cabe en la FIFO de 128 bytes |
+| S_T desfavorable | 11 | Si la consola ha llenado la FIFO, hay que esperar a que baje de 10 bytes: unos 118 bytes × 86,8 µs ≈ 10,3 ms. Redondeamos a 11. Cuadra con el RT5 de 11,8 ms de la serie 2 de P2 |
+| b_V, b_A | 0,05 | Las secciones de las tareas de menos prioridad son copias de pocos bytes (estado = *e en estado.c), la conversión del ADC o el núcleo de FreeRTOS: unos µs. Ponemos 50 µs |
+| b_T, b_P | 2,1 | Aquí entra el printf() de la consola, que U5-S3 acota con su tiempo de cómputo máximo. ctrl tiempos no mide la consola, así que usamos como referencia el C_T de la telemetría (2,09 ms), que también es un printf() de una línea |
+
+### Tiempos de respuesta
+
+| Tarea | Fórmula (U5-S3) | Reposo | Desfavorable | Plazo | ¿Cumple? |
+| --- | --- | --- | --- | --- | --- |
+| vigilante | R_V = C_V + b_V | 0,12 | 0,12 | 10 | Sí |
+| apriete | R_A = C_A + S_A + 3·b_A + C_V | 3,47 | 3,47 | 10 | Sí |
+| telemetria | R_T = C_T + S_T + 2·b_T + C_V + C_A + S_A | 9,61 | 20,61 | 10 | Sí en reposo (justo). No con la consola escribiendo: RT5 no se puede garantizar, como dice U5-S3 |
+| pulsador | R_P = 30 + C_P + 2·b_P + 2·C_V + 4·(C_A + S_A) + (C_T + S_T) | 49,57 | 60,57 | 40 − R_A = 36,53 | No |
+
+La fórmula de R_P supone que R_P queda entre 30 y 40 ms. Con nuestros números
+pasa de 40, así que en realidad entran más activaciones de apriete y el valor
+sería todavía mayor (56,1 en reposo iterando la ecuación). Da igual: ya no
+cumple.
+
+**Condición de RT4** (R_P + 10 + R_A ≤ 50, escrita como en U5-S3):
+
+C_P + 2·b_P + 3·b_A + 3·C_V + 5·(C_A + S_A) + (C_T + S_T) ≤ 10
+
+- Reposo: 0,147 + 4,2 + 0,15 + 0,20 + 16,24 + 2,09 = **23,0 > 10**. No se garantiza.
+- Desfavorable: lo mismo + 11 de S_T = **34,0 > 10**. No se garantiza.
+
+Con la cota más ajustada de U5-S3 (la espera como retraso en la liberación):
+
+C_P + 2·b_P + 3·b_A + 3·C_V + 6·C_A + S_A + C_T ≤ 10
+
+- Sale **16,3 > 10**, igual en las dos condiciones, porque aquí la UART ya no cuenta.
+- Aunque quitemos el bloqueo de la consola (b_P = 0,05) y usemos el mínimo del
+  bus (S_A = 1,08), sale 11,3. Sigue sin bajar de 10.
+
+### Calculado frente a medido
+
+| Condición | Cota RT4 (R_P + 10 + R_A) | Peor caso observado (P2) | Diferencia |
+| --- | --- | --- | --- |
+| Reposo | 63,0 | 40,1 | 22,9 ms por debajo |
+| Desfavorable | 74,0 | 42,0 | 32,0 ms por debajo |
+
+Lo medido no supera nunca lo calculado, así que no parece que falte ningún
+término. Pero la cota tampoco garantiza RT4: el análisis dice que podría
+fallar y en la placa no ha fallado nunca.
+
+**El término que más pesa** es la interferencia de apriete: 5·(C_A + S_A) =
+16,2 ms en la cota sencilla, y 6·C_A = 7,5 ms en la ajustada. Sale tan grande
+porque el antirrebote de 30 ms se cuenta como cómputo, y en esa ventana caben
+4 o 5 activaciones del lazo. En la realidad, durante esos 30 ms el pulsador
+está dormido en el vTaskDelay(), y que el lazo se ejecute mientras tanto no lo
+retrasa nada. Por eso lo medido (30 de antirrebote + hasta 10 de cola + poco
+más) queda tan por debajo.
+
+Que el peor caso observado (42,0 ms) quede por debajo de 50 tampoco demuestra
+que RT4 se cumpla siempre: solo dice que en 60 pulsaciones no ha pasado. Y que
+la cota no garantice RT4 no demuestra que el sistema lo incumpla, solo que este
+análisis es demasiado pesimista para el pulsador. Para ajustarlo habría que no
+contar el antirrebote como cómputo (tratarlo como un retraso fijo), o medir S_A
+de verdad con esp_timer_get_time().
+
+### Utilización
+
+Suma de C máx / T de las periódicas: 0,067/20 + 1,248/10 + 2,093/100 =
+**14,91 %**, igual que la que da ctrl tiempos. Si contamos S_A como cómputo,
+como hace el análisis, sube al 34,9 %. El procesador va sobrado: el problema del
+pulsador no es de carga, sino de cómo se cuentan las esperas.
 
 ---
 
 ## Lo que no llegó a funcionar en el taller
 
-Pendiente.
+En el taller (12 de diciembre) dejamos funcionando el montaje de dos placas,
+el comando ctrl pila y las medidas de P1 (tiempo de cómputo y pila) con dos
+placas.
+
+Después del taller (13 de diciembre) terminamos lo siguiente:
+
+- P1 se repitió con una sola placa, porque ya solo disponíamos de una, para
+  que P1 a P4 usaran la misma configuración. Las medidas de dos placas del día
+  12 siguen en el historial del repositorio (C_A máximo de 1052 µs y
+  utilización del 12,70 %, frente a 1248 µs y 14,91 % con una placa).
+- Con una sola placa el bus I2C daba errores con las pull-ups internas, y
+  añadimos dos resistencias externas de 5,1 kΩ de SDA y SCL a 3V3.
+- Las series de P2 y las repeticiones de P3, con sus fichas subidas antes que
+  las evidencias.
+- El cálculo de P4, con los datos de una placa.
+
+## Hoja de autoevaluación
+
+| Criterio | Nota (0/1/2) | Por qué |
+| --- | --- | --- |
+| C1 · Tiempo de cómputo y pila | 2 | Comando ctrl pila, situaciones desfavorables escritas y provocadas, C máximo y pila de cada tarea con su margen y evidencias, y medio poco representativo explicado (apriete) |
+| C2 · RT4 desde el flanco | 2 | Ficha con el criterio de requisitos.h y lo esperado antes de medir, tres series en cada condición, valor típico y peor caso, comparado con lo esperado |
+| C3 · Prueba de robustez | 2 | Ficha antes de ejecutar, tres repeticiones de congelar y observado frente a esperado |
+| C4 · Contraste con el análisis | 2 | Condiciones de U5-S3 con los datos medidos y los estimados separados con su margen, cota de RT4 frente a lo medido y término que más pesa explicado |
+| C5 · Memoria y evidencias | 1–2 | Memoria completa y evidencias citadas. Fichas antes que evidencias. Las situaciones de P1 se subieron 2 minutos después de sus evidencias |
+
+Lo que no llegó a funcionar: P2, P3 y P4 se terminaron después del taller
+porque en el aula solo nos dio tiempo a P1.
 
 ## Fuentes y herramientas de asistencia
 
