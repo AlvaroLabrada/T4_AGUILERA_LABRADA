@@ -1,0 +1,487 @@
+> ctrl medidas borrar
+Medidas borradas
+> ctrl telemetria on
+> T 1822353 ms | APRETANDO | F  4.93 N (obj  5.0) | pos 37.40 mm | cons 37.14 mm | I 170 mA
+T 1822453 ms | APRETANDO | F  5.26 N (obj  5.0) | pos 37.39 mm | cons 37.16 mm | I 170 mA
+T 1822553 ms | APRETANDO | F  5.20 N (obj  5.0) | pos 37.39 mm | cons 37.15 mm | I 170 mA
+T 1822653 ms | APRETANDO | F  5.22 N (obj  5.0) | pos 37.41 mm | cons 37.17 mm | I 170 mA
+T 1822753 ms | APRETANDO | F  5.32 N (obj  5.0) | pos 37.37 mm | cons 37.14 mm | I 171 mA
+T 1822853 ms | APRETANDO | F  5.07 N (obj  5.0) | pos 37.40 mm | cons 37.15 mm | I 170 mA
+T 1822953 ms | APRETANDO | F  5.23 N (obj  5.0) | pos 37.36 mm | cons 37.13 mm | I 172 mA
+T 1823053 ms | APRETANDO | F  5.14 N (obj  5.0) | pos 37.36 mm | cons 37.12 mm | I 172 mA
+T 1823153 ms | APRETANDO | F  5.02 N (obj  5.0) | pos 37.37 mm | cons 37.11 mm | I 171 mA
+T 1823253 ms | APRETANDO | F  5.06 N (obj  5.0) | pos 37.39 mm | cons 37.14 mm | I 170 mA
+T 1823353 ms | APRETANDO | F  5.15 N (obj  5.0) | pos 37.35 mm | cons 37.10 mm | I 172 mA
+T 1823453 ms | APRETANDO | F  5.21 N (obj  5.0) | pos 37.39 mm | cons 37.15 mm | I 170 mA
+T 1823553 ms | APRETANDO | F  5.18 N (obj  5.0) | pos 37.35 mm | cons 37.10 mm | I 172 mA
+T 1823653 ms | APRETANDO | F  5.22 N (obj  5.0) | pos 37.40 mm | cons 37.16 mm | I 170 mA
+T 1823753 ms | APRETANDO | F  5.10 N (obj  5.0) | pos 37.38 mm | cons 37.13 mm | I 171 mA
+T 1823853 ms | APRETANDO | F  5.21 N (obj  5.0) | pos 37.39 mm | cons 37.15 mm | I 170 mA
+T 1823953 ms | APRETANDO | F  5.15 N (obj  5.0) | pos 37.38 mm | cons 37.13 mm | I 171 mA
+T 1824053 ms | APRETANDO | F  5.26 N (obj  5.0) | pos 37.38 mm | cons 37.14 mm | I 171 mA
+T 1824153 ms | APRETANDO | F  6.06 N (obj  5.0) | pos 37.38 mm | cons 37.22 mm | I 171 mA
+T 1824253 ms | APRETANDO | F  5.28 N (obj  5.0) | pos 37.40 mm | cons 37.17 mm | I 170 mA
+T 1824353 ms | APRETANDO | F  5.10 N (obj  5.0) | pos 37.39 mm | cons 37.14 mm | I 170 mA
+T 1824453 ms | APRETANDO | F  5.23 N (obj  5.0) | pos 37.40 mm | cons 37.16 mm | I 170 mA
+T 1824553 ms | APRETANDO | F  5.19 N (obj  5.0) | pos 37.36 mm | cons 37.12 mm | I 172 mA
+ctrl estadoT 1824653 ms | APRETANDO | F  5.00 N (obj  5.0) | pos 37.40 mm | cons 37.14 mm | I 170 mA
+T 1824753 ms | APRETANDO | F  4.77 N (obj  5.0) | pos 37.39 mm | cons 37.11 mm | I 170 mA
+T 1824853 ms | APRETANDO | F  5.18 N (obj  5.0) | pos 37.40 mm | cons 37.16 mm | I 170 mA
+T 1824953 ms | APRETANDO | F  5.15 N (obj  5.0) | pos 37.47 mm | cons 37.24 mm | I 166 mA
+T 1825053 ms | APRETANDO | F  5.18 N (obj  5.0) | pos 37.44 mm | cons 37.20 mm | I 168 mA
+T 1825153 ms | APRETANDO | F  5.22 N (obj  5.0) | pos 37.44 mm | cons 37.20 mm | I 168 mA
+T 1825253 ms | APRETANDO | F  5.22 N (obj  5.0) | pos 37.42 mm | cons 37.18 mm | I 169 mA
+T 1825353 ms | APRETANDO | F  5.07 N (obj  5.0) | pos 37.45 mm | cons 37.20 mm | I 168 mA
+
+Modo APRETANDO. Fuerza 5.15 N (objetivo 5.0, maxima 15)
+Posicion 37.45 mm, consigna 37.20 mm, corriente 168 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1825453 ms | ABRIENDO  | F  4.26 N (obj  5.0) | pos 37.88 mm | cons 80.00 mm | I 171 mA
+T 1825553 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 42.88 mm | cons 80.00 mm | I  65 mA
+T 1825653 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 47.88 mm | cons 80.00 mm | I  65 mA
+T 1825753 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 52.88 mm | cons 80.00 mm | I  65 mA
+T 1825854 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 57.88 mm | cons 80.00 mm | I  65 mA
+T 1825953 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 62.88 mm | cons 80.00 mm | I  65 mA
+T 1826053 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 67.88 mm | cons 80.00 mm | I  65 mA
+T 1826153 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 72.88 mm | cons 80.00 mm | I  65 mA
+T 1826253 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 77.88 mm | cons 80.00 mm | I  65 mA
+T 1826353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1826453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1826553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1826653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+ctrl estadoT 1826753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1826853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1826953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827354 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827654 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1827953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828054 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828454 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828654 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1828853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+
+Modo ESPERA. Fuerza 0.00 N (objetivo 5.0, maxima 15)
+Posicion 80.00 mm, consigna 80.00 mm, corriente 40 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1828953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1829053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 78.40 mm | cons 78.20 mm | I  40 mA
+T 1829154 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 76.40 mm | cons 76.20 mm | I  40 mA
+T 1829253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 74.40 mm | cons 74.20 mm | I  40 mA
+T 1829354 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 72.40 mm | cons 72.20 mm | I  40 mA
+T 1829453 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 70.40 mm | cons 70.20 mm | I  40 mA
+T 1829554 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 68.40 mm | cons 68.20 mm | I  40 mA
+T 1829653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 66.40 mm | cons 66.20 mm | I  40 mA
+T 1829754 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 64.40 mm | cons 64.20 mm | I  40 mA
+T 1829853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 62.40 mm | cons 62.20 mm | I  40 mA
+T 1829954 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 60.40 mm | cons 60.20 mm | I  40 mA
+T 1830053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 58.40 mm | cons 58.20 mm | I  40 mA
+T 1830154 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 56.40 mm | cons 56.20 mm | I  40 mA
+T 1830253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 54.40 mm | cons 54.20 mm | I  40 mA
+T 1830354 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 52.40 mm | cons 52.20 mm | I  40 mA
+T 1830453 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 50.40 mm | cons 50.20 mm | I  40 mA
+T 1830554 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 48.40 mm | cons 48.20 mm | I  40 mA
+T 1830653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 46.40 mm | cons 46.20 mm | I  40 mA
+T 1830754 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 44.40 mm | cons 44.20 mm | I  40 mA
+T 1830853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 42.40 mm | cons 42.20 mm | I  40 mA
+T 1830953 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 40.40 mm | cons 40.20 mm | I  40 mA
+ctrl estadoT 1831053 ms | APRETANDO | F  2.43 N (obj  5.0) | pos 38.76 mm | cons 38.44 mm | I 102 mA
+T 1831153 ms | APRETANDO | F  4.55 N (obj  5.0) | pos 37.59 mm | cons 37.30 mm | I 160 mA
+T 1831253 ms | APRETANDO | F  5.19 N (obj  5.0) | pos 37.44 mm | cons 37.20 mm | I 168 mA
+T 1831353 ms | APRETANDO | F  5.05 N (obj  5.0) | pos 37.35 mm | cons 37.09 mm | I 172 mA
+T 1831453 ms | APRETANDO | F  5.18 N (obj  5.0) | pos 37.38 mm | cons 37.14 mm | I 171 mA
+T 1831553 ms | APRETANDO | F  4.96 N (obj  5.0) | pos 37.32 mm | cons 37.04 mm | I 174 mA
+T 1831653 ms | APRETANDO | F  5.08 N (obj  5.0) | pos 37.37 mm | cons 37.12 mm | I 171 mA
+T 1831753 ms | APRETANDO | F  5.03 N (obj  5.0) | pos 37.33 mm | cons 37.06 mm | I 174 mA
+T 1831853 ms | APRETANDO | F  5.28 N (obj  5.0) | pos 37.40 mm | cons 37.16 mm | I 170 mA
+T 1831953 ms | APRETANDO | F  5.12 N (obj  5.0) | pos 37.36 mm | cons 37.11 mm | I 172 mA
+T 1832053 ms | APRETANDO | F  5.20 N (obj  5.0) | pos 37.41 mm | cons 37.17 mm | I 170 mA
+T 1832153 ms | APRETANDO | F  5.00 N (obj  5.0) | pos 37.34 mm | cons 37.07 mm | I 173 mA
+T 1832253 ms | APRETANDO | F  4.96 N (obj  5.0) | pos 37.38 mm | cons 37.11 mm | I 171 mA
+T 1832353 ms | APRETANDO | F  5.12 N (obj  5.0) | pos 37.35 mm | cons 37.10 mm | I 173 mA
+T 1832453 ms | APRETANDO | F  4.93 N (obj  5.0) | pos 37.35 mm | cons 37.07 mm | I 173 mA
+T 1832553 ms | APRETANDO | F  5.28 N (obj  5.0) | pos 37.35 mm | cons 37.12 mm | I 172 mA
+T 1832653 ms | APRETANDO | F  4.90 N (obj  5.0) | pos 37.35 mm | cons 37.07 mm | I 173 mA
+T 1832753 ms | APRETANDO | F  5.32 N (obj  5.0) | pos 37.38 mm | cons 37.15 mm | I 171 mA
+T 1832853 ms | APRETANDO | F  5.15 N (obj  5.0) | pos 37.40 mm | cons 37.15 mm | I 170 mA
+T 1832953 ms | APRETANDO | F  4.97 N (obj  5.0) | pos 37.37 mm | cons 37.11 mm | I 171 mA
+
+Modo APRETANDO. Fuerza 4.86 N (objetivo 5.0, maxima 15)
+Posicion 37.35 mm, consigna 37.08 mm, corriente 172 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1833053 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 40.80 mm | cons 80.00 mm | I  65 mA
+T 1833154 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 45.80 mm | cons 80.00 mm | I  65 mA
+T 1833253 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 50.80 mm | cons 80.00 mm | I  65 mA
+T 1833354 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 55.80 mm | cons 80.00 mm | I  65 mA
+T 1833453 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 60.80 mm | cons 80.00 mm | I  65 mA
+T 1833554 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 65.80 mm | cons 80.00 mm | I  65 mA
+T 1833653 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 70.80 mm | cons 80.00 mm | I  65 mA
+T 1833754 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 75.80 mm | cons 80.00 mm | I  65 mA
+T 1833853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1833954 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834154 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+ctrl estadoT 1834353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834454 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834854 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1834953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835054 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835254 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835654 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835854 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1835953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836254 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836454 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836654 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1836753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+
+Modo CERRANDO. Fuerza 0.00 N (objetivo 5.0, maxima 15)
+Posicion 80.00 mm, consigna 79.80 mm, corriente 40 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1836853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 79.00 mm | cons 78.80 mm | I  40 mA
+T 1836953 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 77.00 mm | cons 76.80 mm | I  40 mA
+T 1837053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 75.00 mm | cons 74.80 mm | I  40 mA
+T 1837153 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 73.00 mm | cons 72.80 mm | I  40 mA
+T 1837253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 71.00 mm | cons 70.80 mm | I  40 mA
+T 1837353 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 69.00 mm | cons 68.80 mm | I  40 mA
+T 1837453 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 67.00 mm | cons 66.80 mm | I  40 mA
+T 1837553 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 65.00 mm | cons 64.80 mm | I  40 mA
+T 1837653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 63.00 mm | cons 62.80 mm | I  40 mA
+T 1837753 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 61.00 mm | cons 60.80 mm | I  40 mA
+T 1837853 ms | CERRANDO  | F  0.03 N (obj  5.0) | pos 59.00 mm | cons 58.80 mm | I  40 mA
+T 1837953 ms | CERRANDO  | F  0.06 N (obj  5.0) | pos 57.00 mm | cons 56.80 mm | I  40 mA
+T 1838053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 55.00 mm | cons 54.80 mm | I  40 mA
+T 1838153 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 53.00 mm | cons 52.80 mm | I  40 mA
+ctrl estadoT 1838253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 51.00 mm | cons 50.80 mm | I  40 mA
+T 1838353 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 49.00 mm | cons 48.80 mm | I  40 mA
+T 1838453 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 47.00 mm | cons 46.80 mm | I  40 mA
+T 1838554 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 45.00 mm | cons 44.80 mm | I  40 mA
+T 1838653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 43.00 mm | cons 42.80 mm | I  40 mA
+T 1838753 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 41.00 mm | cons 40.80 mm | I  40 mA
+T 1838853 ms | APRETANDO | F  1.18 N (obj  5.0) | pos 39.31 mm | cons 39.04 mm | I  75 mA
+T 1838953 ms | APRETANDO | F  4.15 N (obj  5.0) | pos 37.79 mm | cons 37.48 mm | I 150 mA
+T 1839053 ms | APRETANDO | F  5.23 N (obj  5.0) | pos 37.50 mm | cons 37.27 mm | I 165 mA
+T 1839153 ms | APRETANDO | F  5.12 N (obj  5.0) | pos 37.40 mm | cons 37.15 mm | I 170 mA
+T 1839253 ms | APRETANDO | F  4.96 N (obj  5.0) | pos 37.47 mm | cons 37.22 mm | I 166 mA
+T 1839353 ms | APRETANDO | F  5.23 N (obj  5.0) | pos 37.37 mm | cons 37.13 mm | I 171 mA
+T 1839453 ms | APRETANDO | F  4.39 N (obj  5.0) | pos 37.45 mm | cons 37.13 mm | I 168 mA
+T 1839553 ms | APRETANDO | F  6.10 N (obj  5.0) | pos 37.48 mm | cons 37.34 mm | I 166 mA
+T 1839653 ms | APRETANDO | F  5.20 N (obj  5.0) | pos 37.42 mm | cons 37.18 mm | I 169 mA
+T 1839753 ms | APRETANDO | F  5.26 N (obj  5.0) | pos 37.51 mm | cons 37.29 mm | I 165 mA
+T 1839853 ms | APRETANDO | F  5.17 N (obj  5.0) | pos 37.84 mm | cons 37.64 mm | I 148 mA
+T 1839953 ms | APRETANDO | F  5.28 N (obj  5.0) | pos 38.16 mm | cons 38.01 mm | I 132 mA
+T 1840053 ms | APRETANDO | F  5.29 N (obj  5.0) | pos 38.51 mm | cons 38.39 mm | I 115 mA
+T 1840153 ms | APRETANDO | F  5.30 N (obj  5.0) | pos 38.85 mm | cons 38.77 mm | I  97 mA
+T 1840253 ms | APRETANDO | F  5.31 N (obj  5.0) | pos 39.21 mm | cons 39.16 mm | I  80 mA
+
+Modo ABRIENDO. Fuerza 0.00 N (objetivo 5.0, maxima 15)
+Posicion 40.19 mm, consigna 80.00 mm, corriente 65 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1840353 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 41.19 mm | cons 80.00 mm | I  65 mA
+T 1840453 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 46.19 mm | cons 80.00 mm | I  65 mA
+T 1840553 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 51.19 mm | cons 80.00 mm | I  65 mA
+T 1840653 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 56.19 mm | cons 80.00 mm | I  65 mA
+T 1840753 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 61.19 mm | cons 80.00 mm | I  65 mA
+T 1840854 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 66.19 mm | cons 80.00 mm | I  65 mA
+T 1840953 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 71.19 mm | cons 80.00 mm | I  65 mA
+T 1841053 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 76.19 mm | cons 80.00 mm | I  65 mA
+T 1841153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841854 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1841953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+ctrl estadoT 1842453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842654 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842754 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842854 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1842954 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843054 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843254 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843354 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843554 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843654 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843854 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1843953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844054 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844254 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844354 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844554 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1844754 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 79.60 mm | cons 79.40 mm | I  40 mA
+
+Modo CERRANDO. Fuerza 0.00 N (objetivo 5.0, maxima 15)
+Posicion 79.20 mm, consigna 79.00 mm, corriente 40 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1844853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 77.60 mm | cons 77.40 mm | I  40 mA
+T 1844954 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 75.60 mm | cons 75.40 mm | I  40 mA
+T 1845053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 73.60 mm | cons 73.40 mm | I  40 mA
+T 1845154 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 71.60 mm | cons 71.40 mm | I  40 mA
+T 1845253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 69.60 mm | cons 69.40 mm | I  40 mA
+T 1845354 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 67.60 mm | cons 67.40 mm | I  40 mA
+T 1845453 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 65.60 mm | cons 65.40 mm | I  40 mA
+T 1845554 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 63.60 mm | cons 63.40 mm | I  40 mA
+T 1845653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 61.60 mm | cons 61.40 mm | I  40 mA
+T 1845754 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 59.60 mm | cons 59.40 mm | I  40 mA
+T 1845853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 57.60 mm | cons 57.40 mm | I  40 mA
+T 1845953 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 55.60 mm | cons 55.40 mm | I  40 mA
+T 1846054 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 53.60 mm | cons 53.40 mm | I  40 mA
+T 1846153 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 51.60 mm | cons 51.40 mm | I  40 mA
+ctrl estadoT 1846254 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 49.60 mm | cons 49.40 mm | I  40 mA
+T 1846353 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 47.60 mm | cons 47.40 mm | I  40 mA
+T 1846454 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 45.60 mm | cons 45.40 mm | I  40 mA
+T 1846553 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 43.60 mm | cons 43.40 mm | I  40 mA
+T 1846654 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 41.60 mm | cons 41.40 mm | I  40 mA
+T 1846753 ms | APRETANDO | F  0.51 N (obj  5.0) | pos 39.64 mm | cons 39.64 mm | I  58 mA
+T 1846853 ms | APRETANDO | F  3.65 N (obj  5.0) | pos 38.05 mm | cons 37.73 mm | I 137 mA
+T 1846953 ms | APRETANDO | F  4.64 N (obj  5.0) | pos 37.52 mm | cons 37.23 mm | I 164 mA
+T 1847053 ms | APRETANDO | F  4.88 N (obj  5.0) | pos 37.42 mm | cons 37.14 mm | I 169 mA
+T 1847153 ms | APRETANDO | F  4.87 N (obj  5.0) | pos 37.38 mm | cons 37.10 mm | I 171 mA
+T 1847253 ms | APRETANDO | F  5.19 N (obj  5.0) | pos 37.40 mm | cons 37.16 mm | I 170 mA
+T 1847353 ms | APRETANDO | F  5.05 N (obj  5.0) | pos 37.40 mm | cons 37.14 mm | I 170 mA
+T 1847453 ms | APRETANDO | F  5.07 N (obj  5.0) | pos 37.39 mm | cons 37.13 mm | I 170 mA
+T 1847553 ms | APRETANDO | F  4.88 N (obj  5.0) | pos 37.37 mm | cons 37.10 mm | I 171 mA
+T 1847653 ms | APRETANDO | F  5.08 N (obj  5.0) | pos 37.36 mm | cons 37.11 mm | I 172 mA
+T 1847753 ms | APRETANDO | F  4.85 N (obj  5.0) | pos 37.39 mm | cons 37.12 mm | I 170 mA
+T 1847853 ms | APRETANDO | F  4.91 N (obj  5.0) | pos 37.36 mm | cons 37.10 mm | I 172 mA
+T 1847953 ms | APRETANDO | F  4.98 N (obj  5.0) | pos 37.38 mm | cons 37.12 mm | I 171 mA
+T 1848053 ms | APRETANDO | F  5.02 N (obj  5.0) | pos 37.35 mm | cons 37.08 mm | I 173 mA
+T 1848153 ms | APRETANDO | F  4.95 N (obj  5.0) | pos 37.38 mm | cons 37.12 mm | I 171 mA
+T 1848253 ms | APRETANDO | F  4.99 N (obj  5.0) | pos 37.36 mm | cons 37.10 mm | I 172 mA
+T 1848353 ms | APRETANDO | F  5.22 N (obj  5.0) | pos 37.45 mm | cons 37.22 mm | I 167 mA
+T 1848453 ms | APRETANDO | F  5.09 N (obj  5.0) | pos 37.43 mm | cons 37.18 mm | I 169 mA
+
+Modo ABRIENDO. Fuerza 3.36 N (objetivo 5.0, maxima 15)
+Posicion 38.37 mm, consigna 80.00 mm, corriente 147 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1848553 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 40.87 mm | cons 80.00 mm | I  65 mA
+T 1848653 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 45.87 mm | cons 80.00 mm | I  65 mA
+T 1848753 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 50.87 mm | cons 80.00 mm | I  65 mA
+T 1848853 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 55.87 mm | cons 80.00 mm | I  65 mA
+T 1848953 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 60.87 mm | cons 80.00 mm | I  65 mA
+T 1849053 ms | ABRIENDO  | F  0.02 N (obj  5.0) | pos 65.87 mm | cons 80.00 mm | I  65 mA
+T 1849153 ms | ABRIENDO  | F  0.06 N (obj  5.0) | pos 70.87 mm | cons 80.00 mm | I  65 mA
+T 1849253 ms | ABRIENDO  | F  0.14 N (obj  5.0) | pos 75.87 mm | cons 80.00 mm | I  65 mA
+T 1849353 ms | ESPERA    | F  0.14 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1849453 ms | ESPERA    | F  0.18 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1849553 ms | ESPERA    | F  0.18 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1849653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1849753 ms | ESPERA    | F  0.01 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1849853 ms | ESPERA    | F  0.02 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1849954 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+ctrl estadoT 1850253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850354 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850554 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850754 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1850954 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1851953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1852053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1852153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+
+Modo CERRANDO. Fuerza 0.00 N (objetivo 5.0, maxima 15)
+Posicion 78.60 mm, consigna 78.40 mm, corriente 40 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1852253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 78.40 mm | cons 78.20 mm | I  40 mA
+T 1852353 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 76.40 mm | cons 76.20 mm | I  40 mA
+T 1852454 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 74.40 mm | cons 74.20 mm | I  40 mA
+T 1852554 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 72.40 mm | cons 72.20 mm | I  40 mA
+T 1852653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 70.40 mm | cons 70.20 mm | I  40 mA
+T 1852753 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 68.40 mm | cons 68.20 mm | I  40 mA
+T 1852853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 66.40 mm | cons 66.20 mm | I  40 mA
+T 1852953 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 64.40 mm | cons 64.20 mm | I  40 mA
+T 1853053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 62.40 mm | cons 62.20 mm | I  40 mA
+T 1853153 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 60.40 mm | cons 60.20 mm | I  40 mA
+T 1853254 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 58.40 mm | cons 58.20 mm | I  40 mA
+T 1853353 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 56.40 mm | cons 56.20 mm | I  40 mA
+T 1853453 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 54.40 mm | cons 54.20 mm | I  40 mA
+T 1853553 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 52.40 mm | cons 52.20 mm | I  40 mA
+T 1853653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 50.40 mm | cons 50.20 mm | I  40 mA
+T 1853753 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 48.40 mm | cons 48.20 mm | I  40 mA
+T 1853854 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 46.40 mm | cons 46.20 mm | I  40 mA
+T 1853953 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 44.40 mm | cons 44.20 mm | I  40 mA
+ctrl estadoT 1854054 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 42.40 mm | cons 42.20 mm | I  40 mA
+T 1854153 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 40.40 mm | cons 40.20 mm | I  40 mA
+T 1854253 ms | APRETANDO | F  2.12 N (obj  5.0) | pos 38.76 mm | cons 38.44 mm | I 102 mA
+T 1854353 ms | APRETANDO | F  4.37 N (obj  5.0) | pos 37.70 mm | cons 37.40 mm | I 155 mA
+T 1854453 ms | APRETANDO | F  4.77 N (obj  5.0) | pos 37.43 mm | cons 37.15 mm | I 169 mA
+T 1854553 ms | APRETANDO | F  4.59 N (obj  5.0) | pos 37.28 mm | cons 36.97 mm | I 176 mA
+T 1854653 ms | APRETANDO | F  5.09 N (obj  5.0) | pos 37.37 mm | cons 37.12 mm | I 171 mA
+T 1854753 ms | APRETANDO | F  5.20 N (obj  5.0) | pos 37.41 mm | cons 37.17 mm | I 170 mA
+T 1854853 ms | APRETANDO | F  4.96 N (obj  5.0) | pos 37.40 mm | cons 37.14 mm | I 170 mA
+T 1854953 ms | APRETANDO | F  5.09 N (obj  5.0) | pos 37.45 mm | cons 37.20 mm | I 168 mA
+T 1855053 ms | APRETANDO | F  4.95 N (obj  5.0) | pos 37.39 mm | cons 37.13 mm | I 170 mA
+T 1855153 ms | APRETANDO | F  4.90 N (obj  5.0) | pos 37.38 mm | cons 37.11 mm | I 171 mA
+T 1855253 ms | APRETANDO | F  5.22 N (obj  5.0) | pos 37.51 mm | cons 37.28 mm | I 165 mA
+T 1855353 ms | APRETANDO | F  4.94 N (obj  5.0) | pos 37.43 mm | cons 37.16 mm | I 169 mA
+T 1855453 ms | APRETANDO | F  5.10 N (obj  5.0) | pos 37.53 mm | cons 37.30 mm | I 164 mA
+T 1855553 ms | APRETANDO | F  4.94 N (obj  5.0) | pos 37.45 mm | cons 37.18 mm | I 168 mA
+T 1855653 ms | APRETANDO | F  5.03 N (obj  5.0) | pos 37.50 mm | cons 37.25 mm | I 165 mA
+T 1855753 ms | APRETANDO | F  5.09 N (obj  5.0) | pos 37.42 mm | cons 37.17 mm | I 169 mA
+T 1855853 ms | APRETANDO | F  4.56 N (obj  5.0) | pos 37.53 mm | cons 37.23 mm | I 164 mA
+T 1855953 ms | ABRIENDO  | F  4.71 N (obj  5.0) | pos 37.42 mm | cons 80.00 mm | I 169 mA
+
+Modo ABRIENDO. Fuerza 2.34 N (objetivo 5.0, maxima 15)
+Posicion 38.87 mm, consigna 80.00 mm, corriente 122 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1856054 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 42.37 mm | cons 80.00 mm | I  65 mA
+T 1856153 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 47.37 mm | cons 80.00 mm | I  65 mA
+T 1856253 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 52.37 mm | cons 80.00 mm | I  65 mA
+T 1856353 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 57.37 mm | cons 80.00 mm | I  65 mA
+T 1856453 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 62.37 mm | cons 80.00 mm | I  65 mA
+T 1856553 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 67.37 mm | cons 80.00 mm | I  65 mA
+T 1856653 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 72.37 mm | cons 80.00 mm | I  65 mA
+T 1856753 ms | ABRIENDO  | F  0.00 N (obj  5.0) | pos 77.37 mm | cons 80.00 mm | I  65 mA
+T 1856853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1856953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857054 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+ctrl estadoT 1857653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857754 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1857954 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858153 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858553 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858753 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858853 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1858953 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1859053 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1859154 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1859253 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1859353 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1859453 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1859554 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+T 1859653 ms | ESPERA    | F  0.00 N (obj  5.0) | pos 80.00 mm | cons 80.00 mm | I  40 mA
+
+Modo ESPERA. Fuerza 0.00 N (objetivo 5.0, maxima 15)
+Posicion 80.00 mm, consigna 80.00 mm, corriente 40 mA. Alarma apagada
+Plazos del mutex vencidos: 0
+> T 1859753 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 79.40 mm | cons 79.20 mm | I  40 mA
+T 1859853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 77.40 mm | cons 77.20 mm | I  40 mA
+T 1859953 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 75.40 mm | cons 75.20 mm | I  40 mA
+T 1860053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 73.40 mm | cons 73.20 mm | I  40 mA
+T 1860153 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 71.40 mm | cons 71.20 mm | I  40 mA
+T 1860253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 69.40 mm | cons 69.20 mm | I  40 mA
+T 1860353 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 67.40 mm | cons 67.20 mm | I  40 mA
+T 1860453 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 65.40 mm | cons 65.20 mm | I  40 mA
+T 1860553 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 63.40 mm | cons 63.20 mm | I  40 mA
+T 1860653 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 61.40 mm | cons 61.20 mm | I  40 mA
+T 1860754 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 59.40 mm | cons 59.20 mm | I  40 mA
+T 1860853 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 57.40 mm | cons 57.20 mm | I  40 mA
+T 1860954 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 55.40 mm | cons 55.20 mm | I  40 mA
+T 1861053 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 53.40 mm | cons 53.20 mm | I  40 mA
+T 1861153 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 51.40 mm | cons 51.20 mm | I  40 mA
+T 1861253 ms | CERRANDO  | F  0.00 N (obj  5.0) | pos 49.40 mm | cons 49.20 mm | I  40 mA
+T 1861353 ms | CERRANDO  | F  0.02 N (obj  5.0) | pos 47.40 mm | cons 47.20 mm | I  40 mA
+T 1861453 ms | CERRANDO  | F  0.06 N (obj  5.0) | pos 45.40 mm | cons 45.20 mm | I  40 mA
+T 1861553 ms | CERRANDO  | F  0.08 N (obj  5.0) | pos 43.40 mm | cons 43.20 mm | I  40 mA
+T 1861653 ms | CERRANDO  | F  0.14 N (obj  5.0) | pos 41.40 mm | cons 41.20 mm | I  40 mA
+T 1861753 ms | CERRANDO  | F  0.34 N (obj  5.0) | pos 39.45 mm | cons 39.20 mm | I  67 mA
+T 1861853 ms | APRETANDO | F  0.74 N (obj  5.0) | pos 37.92 mm | cons 37.51 mm | I 144 mA
+T 1861953 ms | APRETANDO | F  0.92 N (obj  5.0) | pos 36.10 mm | cons 35.51 mm | I 235 mA
+T 1862053 ms | APRETANDO | F  1.10 N (obj  5.0) | pos 34.28 mm | cons 33.51 mm | I 326 mA
+T 1862153 ms | APRETANDO | F  1.23 N (obj  5.0) | pos 32.46 mm | cons 31.51 mm | I 417 mA
+T 1862253 ms | APRETANDO | F  1.29 N (obj  5.0) | pos 32.63 mm | cons 31.69 mm | I 409 mA
+T 1862353 ms | APRETANDO | F  1.39 N (obj  5.0) | pos 32.79 mm | cons 31.87 mm | I 400 mA
+T 1862453 ms | APRETANDO | F  1.46 N (obj  5.0) | pos 32.95 mm | cons 32.05 mm | I 392 mA
+T 1862553 ms | APRETANDO | F  1.58 N (obj  5.0) | pos 33.12 mm | cons 32.23 mm | I 384 mA
+T 1862653 ms | APRETANDO | F  1.63 N (obj  5.0) | pos 32.61 mm | cons 32.41 mm | I 434 mA
+T 1862753 ms | APRETANDO | F  1.71 N (obj  5.0) | pos 32.10 mm | cons 32.60 mm | I 460 mA
+T 1862853 ms | APRETANDO | F  1.66 N (obj  5.0) | pos 31.64 mm | cons 32.14 mm | I 458 mA
+T 1862953 ms | APRETANDO | F  1.83 N (obj  5.0) | pos 31.81 mm | cons 30.79 mm | I 450 mA
+T 1863053 ms | APRETANDO | F  1.88 N (obj  5.0) | pos 31.98 mm | cons 30.98 mm | I 441 mA
+T 1863153 ms | APRETANDO | F  1.96 N (obj  5.0) | pos 32.15 mm | cons 31.17 mm | I 432 mA
+T 1863253 ms | APRETANDO | F  2.02 N (obj  5.0) | pos 32.33 mm | cons 31.36 mm | I 424 mA
+T 1863353 ms | APRETANDO | F  2.06 N (obj  5.0) | pos 32.48 mm | cons 31.53 mm | I 416 mA
+T 1863453 ms | APRETANDO | F  2.11 N (obj  5.0) | pos 32.64 mm | cons 31.70 mm | I 408 mA
+T 1863553 ms | APRETANDO | F  2.18 N (obj  5.0) | pos 32.80 mm | cons 31.88 mm | I 400 mA
+T 1863653 ms | APRETANDO | F  2.23 N (obj  5.0) | pos 32.96 mm | cons 32.06 mm | I 392 mA
+T 1863753 ms | APRETANDO | F  2.29 N (obj  5.0) | pos 33.13 mm | cons 32.24 mm | I 384 mA
+T 1863853 ms | APRETANDO | F  2.32 N (obj  5.0) | pos 32.62 mm | cons 32.42 mm | I 434 mA
+T 1863953 ms | APRETANDO | F  2.44 N (obj  5.0) | pos 32.10 mm | cons 32.60 mm | I 460 mA
+T 1864053 ms | APRETANDO | F  2.45 N (obj  5.0) | pos 31.64 mm | cons 32.14 mm | I 458 mA
+T 1864153 ms | APRETANDO | F  2.52 N (obj  5.0) | pos 31.81 mm | cons 30.79 mm | I 450 mA
+T 1864253 ms | APRETANDO | F  2.58 N (obj  5.0) | pos 31.98 mm | cons 30.98 mm | I 441 mA
+T 1864353 ms | APRETANDO | F  2.66 N (obj  5.0) | pos 32.15 mm | cons 31.17 mm | I 432 mA
+T 1864453 ms | APRETANDO | F  2.87 N (obj  5.0) | pos 32.33 mm | cons 31.36 mm | I 424 mA
+T 1864553 ms | APRETANDO | F  2.98 N (obj  5.0) | pos 32.48 mm | cons 31.53 mm | I 416 mA
+T 1864653 ms | APRETANDO | F  3.08 N (obj  5.0) | pos 32.65 mm | cons 31.72 mm | I 407 mA
+T 1864753 ms | APRETANDO | F  3.14 N (obj  5.0) | pos 32.92 mm | cons 32.02 mm | I 394 mA
+T 1864853 ms | APRETANDO | F  3.22 N (obj  5.0) | pos 33.22 mm | cons 32.36 mm | I 379 mA
+T 1864953 ms | APRETANDO | F  3.29 N (obj  5.0) | pos 31.64 mm | cons 32.14 mm | I 458 mA
+T 1865053 ms | APRETANDO | F  3.34 N (obj  5.0) | pos 32.05 mm | cons 31.09 mm | I 437 mA
+T 1865153 ms | APRETANDO | F  3.42 N (obj  5.0) | pos 32.45 mm | cons 31.54 mm | I 417 mA
+T 1865253 ms | APRETANDO | F  3.45 N (obj  5.0) | pos 32.95 mm | cons 32.08 mm | I 393 mA
+T 1865353 ms | APRETANDO | F  3.51 N (obj  5.0) | pos 32.14 mm | cons 32.64 mm | I 458 mA
+T 1865453 ms | APRETANDO | F  3.57 N (obj  5.0) | pos 32.13 mm | cons 31.20 mm | I 434 mA
+T 1865553 ms | APRETANDO | F  3.68 N (obj  5.0) | pos 32.73 mm | cons 31.87 mm | I 404 mA
+T 1865653 ms | APRETANDO | F  3.70 N (obj  5.0) | pos 32.73 mm | cons 32.60 mm | I 428 mA
+ctrl telemetria offT 1865753 ms | APRETANDO | F  3.74 N (obj  5.0) | pos 32.23 mm | cons 31.33 mm | I 429 mA
+
+> ctrl medidas
+Requisitos temporales:
+  RT1 sobrefuerza -> deja de cerrar        84 medidas, ultima      2.0 ms, peor      2.3 ms, limite   10.0 ms: cumple
+  RT2 contacto -> fuerza en la banda        5 medidas, ultima    310.0 ms, peor    310.0 ms, limite  300.0 ms: NO CUMPLE
+  RT3 fallo -> alarma                    sin medidas
+  RT4 pulsacion -> orden atendida          10 medidas, ultima     32.1 ms, peor     39.8 ms, limite   50.0 ms: cumple
+  RT5 retraso de la telemetria            434 medidas, ultima      0.0 ms, peor      0.3 ms, limite   10.0 ms: cumple
+Ciclos con sobrefuerza: 84. Ciclos con el actuador sin responder: 0

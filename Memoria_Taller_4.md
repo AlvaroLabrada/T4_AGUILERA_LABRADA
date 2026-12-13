@@ -127,9 +127,29 @@ dos por los printf(). La pila se leyó al final, sin reiniciar la placa.
   - **Reposo:** Intervalo de **30 ms a 42 ms** (antirrebote de 29–30 ms por la resolución del tick de 1 ms + espera en cola de 0–10 ms hasta el siguiente ciclo de `apriete` + ~1–2 ms mientras `apriete` lee ADC e I2C antes de mirar la cola).
   - **Desfavorable:** Valor típico similar al de reposo (~34–36 ms), pero con un peor caso observado mayor (acercándose a 42–50 ms, o incluso por encima si una pulsación coincide con un bloqueo de `consola` heredando prioridad 7 en `stdout`/UART).
 - **Repeticiones:** 3 series de 10 pulsaciones en reposo (30 medidas) y 3 series de 10 pulsaciones en condición desfavorable (30 medidas).
-- **Evidencia:** Pendiente de medir (`docs/evidencias/P2_RT4_reposo_serie1..3.txt` y `docs/evidencias/P2_RT4_desfavorable_serie1..3.txt`).
-- **Resultado:** Pendiente de medir.
+- **Evidencia:**
+  - Reposo: [P2_RT4_reposo_serie1.txt](docs/evidencias/P2_RT4_reposo_serie1.txt), [P2_RT4_reposo_serie2.txt](docs/evidencias/P2_RT4_reposo_serie2.txt), [P2_RT4_reposo_serie3.txt](docs/evidencias/P2_RT4_reposo_serie3.txt).
+  - Desfavorable: [P2_RT4_desfavorable_serie1.txt](docs/evidencias/P2_RT4_desfavorable_serie1.txt), [P2_RT4_desfavorable_serie2.txt](docs/evidencias/P2_RT4_desfavorable_serie2.txt), [P2_RT4_desfavorable_serie3.txt](docs/evidencias/P2_RT4_desfavorable_serie3.txt).
+- **Resultado:** **CUMPLE** en las dos condiciones (60 medidas en total, todas ≤ 50,0 ms).
+  - **Reposo (30 medidas):** mínimo **30,3 ms**, media **35,1 ms**, peor caso observado **40,1 ms**.
+  - **Desfavorable (30 medidas, 3 series):** peores por serie **42,0 ms**, **38,7 ms** y **39,8 ms** (últimas registradas: 37,1 ms, 37,7 ms y 32,1 ms → media 36,0 ms); peor caso observado **42,0 ms**.
 - **Comparación con el análisis:** Pendiente (se completa en P4).
+
+### Resultados por serie y análisis
+
+| Condición | Serie | Medidas | Valores / resumen (ms) | Peor de serie (ms) | Cumple (≤ 50 ms) | Evidencia |
+| --- | --- | --- | --- | --- | --- | --- |
+| Reposo | 1 | 10 | 38,3 · 30,8 · 35,3 · 31,0 · 38,7 · 35,1 · 35,0 · 38,2 · 36,3 · 31,1 (media 35,0) | 38,7 | Sí | [P2_RT4_reposo_serie1.txt](docs/evidencias/P2_RT4_reposo_serie1.txt) |
+| Reposo | 2 | 10 | 32,3 · 33,9 · 34,3 · 39,0 · 39,3 · 30,5 · 39,2 · 39,0 · 34,3 · 38,4 (media 36,0) | 39,3 | Sí | [P2_RT4_reposo_serie2.txt](docs/evidencias/P2_RT4_reposo_serie2.txt) |
+| Reposo | 3 | 10 | 33,3 · 35,7 · 34,5 · 30,6 · 30,3 · 37,5 · 33,9 · 34,9 · 40,1 · 33,0 (media 34,4) | 40,1 | Sí | [P2_RT4_reposo_serie3.txt](docs/evidencias/P2_RT4_reposo_serie3.txt) |
+| Desfavorable | 1 | 10 | última 37,1 (RT5 peor 0,6 ms) | 42,0 | Sí | [P2_RT4_desfavorable_serie1.txt](docs/evidencias/P2_RT4_desfavorable_serie1.txt) |
+| Desfavorable | 2 | 10 | última 37,7 (RT5 peor 11,8 ms, NO CUMPLE) | 38,7 | Sí | [P2_RT4_desfavorable_serie2.txt](docs/evidencias/P2_RT4_desfavorable_serie2.txt) |
+| Desfavorable | 3 | 10 | última 32,1 (RT5 peor 0,3 ms) | 39,8 | Sí | [P2_RT4_desfavorable_serie3.txt](docs/evidencias/P2_RT4_desfavorable_serie3.txt) |
+
+**Comparación con lo esperado y explicación:**
+- En **reposo**, las 30 medidas quedan entre **30,3 ms y 40,1 ms**, completamente dentro del intervalo esperado (**30–42 ms**). La dispersión de ~10 ms entre el mínimo y el máximo corresponde a la fase aleatoria de la pulsación respecto al periodo de 10 ms de `apriete` (la espera en la cola de 0 a 10 ms) más la resolución de 1 ms del antirrebote (`29–30 ms`). No apareció ningún valor fuera del intervalo.
+- En **condición desfavorable**, el peor caso observado sube de **40,1 ms a 42,0 ms** (+1,9 ms), una diferencia del mismo orden que el tiempo de CPU máximo de `telemetria` medido en P1 (2,09 ms) cuando esta (prioridad 7) apropia a `pulsador` (prioridad 6). En la serie 2 se llegó a producir saturación de la UART (`RT5 = 11,8 ms > 10 ms`), pero ninguna pulsación coincidió exactamente con un bloqueo largo de `consola` heredando prioridad 7 en `stdout`, por lo que RT4 siguió cumpliendo con 8,0 ms de margen.
+- **Por qué no demuestra que RT4 se cumpla siempre:** 60 pulsaciones solo observan un conjunto limitado de combinaciones de fase. Un peor caso observado por debajo de 50 ms no descarta que una coincidencia simultánea de `vigilante`, `apriete`, `telemetria` y un bloqueo largo de `consola` en `stdout`/UART produzca un tiempo mayor; para garantizarlo hace falta el análisis de tiempo de respuesta de P4.
 
 ---
 
