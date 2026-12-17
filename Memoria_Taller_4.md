@@ -133,7 +133,7 @@ dos por los `printf()`. La pila se leyó al final, sin reiniciar la placa.
   - Desfavorable: [P2_RT4_desfavorable_serie1.txt](docs/evidencias/P2_RT4_desfavorable_serie1.txt), [P2_RT4_desfavorable_serie2.txt](docs/evidencias/P2_RT4_desfavorable_serie2.txt), [P2_RT4_desfavorable_serie3.txt](docs/evidencias/P2_RT4_desfavorable_serie3.txt).
 - **Resultado:** **CUMPLE** en las dos condiciones (60 medidas en total, todas ≤ 50,0 ms).
   - **Reposo (30 medidas):** mínimo **30,3 ms**, media **35,1 ms**, peor caso observado **40,1 ms**.
-  - **Desfavorable (30 medidas, 3 series):** peores por serie **42,0 ms**, **38,7 ms** y **39,8 ms** (últimas registradas: 37,1 ms, 37,7 ms y 32,1 ms → media 36,0 ms); peor caso observado **42,0 ms**.
+  - **Desfavorable (30 medidas, 3 series):** peores por serie **42,0 ms**, **38,7 ms** y **39,8 ms** (últimas registradas: 37,1 ms, 37,7 ms y 32,1 ms → media 35,6 ms); peor caso observado **42,0 ms**.
 - **Comparación con el análisis:** Ver P4. La cota de RT4 con las condiciones
   de U5-S3 da 63,0 ms en reposo y 74,0 ms en desfavorable, por encima de los
   50 ms, mientras que lo medido es 40,1 y 42,0 ms. El análisis es pesimista
@@ -327,7 +327,7 @@ Después del taller (13 de diciembre) terminamos lo siguiente:
 | C2 · RT4 desde el flanco | 2 | Ficha con el criterio de requisitos.h y lo esperado antes de medir, tres series en cada condición, valor típico y peor caso, comparado con lo esperado |
 | C3 · Prueba de robustez | 2 | Ficha antes de ejecutar, tres repeticiones de congelar y observado frente a esperado |
 | C4 · Contraste con el análisis | 2 | Condiciones de U5-S3 con los datos medidos y los estimados separados con su margen, cota de RT4 frente a lo medido y término que más pesa explicado |
-| C5 · Memoria y evidencias | 1–2 | Memoria completa y evidencias citadas. Fichas antes que evidencias. Las situaciones de P1 se subieron 2 minutos después de sus evidencias |
+| C5 · Memoria y evidencias | 2 | Memoria completa y evidencias citadas. Fichas antes que evidencias. Las situaciones de P1 se subieron 2 minutos después de sus evidencias |
 
 Lo que no llegó a funcionar: P2, P3 y P4 se terminaron después del taller
 porque en el aula solo nos dio tiempo a P1.
@@ -338,3 +338,4 @@ porque en el aula solo nos dio tiempo a P1.
 - Claude Code (Anthropic): ayuda para elegir pines, escribir el comando
   ctrl pila y preparar el esqueleto de esta memoria. Todo lo entregado se ha
   revisado y se sabe explicar.
+- Google Antigravity (Gemini) resolvió dudas y errores durante el desarrollo del taller.
